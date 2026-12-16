@@ -300,3 +300,32 @@ button:disabled,input:disabled,select:disabled,textarea:disabled,a[aria-disabled
     .mark-summary thead th { font-size:.75rem }
     .mark-summary :is(td,th):last-child { white-space:normal; overflow-wrap:anywhere; max-width:24vw }
 }
+
+.test-controls form { margin:0 }
+@media (max-width:36rem) {
+    .test-controls { width:100%; gap:.5rem }
+    .test-controls form { flex:1 1 42% }
+    .test-controls button { width:100% }
+    .test-controls a { margin-right:.5rem }
+}
+
+.manage-run { margin-right:1rem }
+.run-nav { margin-bottom:1.25rem }
+.run-facts,.candidate-grid { display:grid; gap:.8rem; margin-top:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)) }
+.run-facts > div,.run-person { background:var(--canvas); border:1px solid var(--line); border-radius:10px; padding:.9rem; overflow-wrap:anywhere }
+.run-line,.run-search,.run-person { display:flex; align-items:center; gap:.8rem; margin:0 }
+.run-line { padding:1rem 0; border-top:1px solid var(--line); justify-content:space-between; flex-wrap:wrap; overflow-wrap:anywhere }
+.run-line span,.run-person span,.run-schedule label { min-width:0 }
+.run-line small,.run-facts small,.run-person small { display:block; font-weight:400; color:var(--muted) }
+.run-person,.run-schedule summary { cursor:pointer; font-weight:600 }
+.run-person:has(:checked) { background:var(--wash); border-color:var(--navy) }
+.run-person input { width:1.15rem; height:1.15rem; min-height:0; margin:0; flex:none; accent-color:var(--navy) }
+.run-search { flex-wrap:wrap; margin-bottom:1rem }
+.run-search input { flex:1 1 13rem; min-width:0; margin:0 }
+.run-schedule[open] summary,.run-schedule .directory-grid,.run-facts { margin-bottom:1rem }
+.run-schedule input,.run-schedule select { min-width:0; max-width:100% }
+@media(max-width:36rem) {
+    .run-line > span:first-child { width:100% }
+    .run-schedule input { appearance:none }
+    .run-nav { gap:.65rem }
+}

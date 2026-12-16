@@ -65,6 +65,11 @@ Sign out</button>
 Sign out</button></div></header>
     <main class="content" id="main" tabindex="-1">
         <div class="pagehead"><h1>Test scoring example</h1></div>
+<div class="panel setup">
+<label>Test name<input readonly value="Workplace scenarios"></label>
+<label>Duration (minutes)<input type="number" readonly value="45" aria-describedby="duration-help"></label>
+<p id="duration-help">The pre-test and post-test each get the full duration.</p>
+</div>
 <p>Each scenario counts as one descriptive question. Its three parts carry 3, 4 and 3 marks.</p>
 <section id="test-summary" class="panel mark-summary" tabindex="-1" aria-labelledby="summary-title"><h2 id="summary-title">Test overview</h2><table aria-label="Maximum marks by question type"><thead><tr><th scope="col">Question type</th><th scope="col">Questions</th><th scope="col">Marks</th></tr></thead><tbody><!--[--><tr><th scope="row">Multiple choice <small><!--[--><span>10 × 1</span><!--]--></small><!--v-if--></th><td>10</td><td>10</td></tr><tr><th scope="row">Descriptive / scenario <small><!--[--><span>2 × 10</span><!--]--></small><!--v-if--></th><td>2</td><td>20</td></tr><!--]--></tbody><tfoot><tr><th scope="row">Total</th><td>12</td><td>30</td></tr></tfoot></table><!--v-if--></section>
 <div class="test-bar test-total"><div><a href="#test-summary">12 questions</a> · Maximum marks <strong>30</strong></div><button disabled>Save &amp; preview</button></div>

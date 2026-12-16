@@ -280,3 +280,23 @@ summary::-webkit-details-marker { display:none }
 @media(max-height:32rem) { .test-total { position:static } }
 .sample:not([hidden]) { display:block; padding:.6rem; text-align:center; background:#103f62; color:white }
 button:disabled,input:disabled,select:disabled,textarea:disabled,a[aria-disabled] { cursor:default; opacity:1; pointer-events:none }
+
+/* Scoring breakdown for the Test editor and administrator preview. */
+.mark-summary { margin-block:1rem; scroll-margin-block:6rem 10rem }
+.mark-summary table { font-variant-numeric:tabular-nums }
+.mark-summary :is(td,th) { padding:.8rem .65rem; vertical-align:top }
+.mark-summary :is(td,th):not(:first-child) { text-align:right; white-space:nowrap; width:18% }
+.mark-summary tbody th { background:white; color:var(--ink); font-size:inherit }
+.mark-summary small { display:flex; flex-wrap:wrap; gap:.2rem .55rem; margin-top:.3rem }
+.mark-summary small span { white-space:nowrap }
+.mark-summary small span + span::before { content:"+ "; color:var(--muted) }
+.mark-summary tfoot :is(th,td) { background:var(--wash); color:var(--deep); font-size:inherit; font-weight:700 }
+.mark-summary .mark-warning { color:#991d3e; margin-top:.55rem }
+.test-total a { text-decoration:underline }
+@media(max-width:32rem) {
+    .mark-summary { padding:.85rem }
+    .mark-summary table { font-size:.82rem }
+    .mark-summary :is(td,th) { padding:.7rem .25rem }
+    .mark-summary thead th { font-size:.75rem }
+    .mark-summary :is(td,th):last-child { white-space:normal; overflow-wrap:anywhere; max-width:24vw }
+}

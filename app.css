@@ -145,7 +145,9 @@ header > span { margin-right:auto; color:var(--muted) }
 .metrics .icon:last-child { margin-left:auto; width:17px }
 .overview-grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(17rem,1fr); gap:1.35rem }
 .overview-grid > div { min-width:0 }
-.split a { font-size:.87rem; padding:.45rem 0 }
+.split > a:not(.primary,.secondary) {
+    display:inline-flex; align-items:center; min-height:44px; font-size:.87rem; overflow-wrap:anywhere;
+}
 .course { display:flex; gap:.75rem; align-items:center; margin-top:.85rem; border-top:1px solid var(--line); padding-top:.85rem; color:var(--ink) }
 .course .badge { margin-left:auto }
 .course .icon { color:var(--muted); width:16px }
@@ -201,7 +203,7 @@ tr:last-child td { border:0 }
 .import { padding-block:.85rem; scroll-margin-top:6rem }
 summary { cursor:pointer }
 .import summary { display:flex; gap:.7rem; align-items:center; min-height:44px }
-summary::-webkit-details-marker { display:none }
+:is(.import,.mobile-menu) > summary::-webkit-details-marker { display:none }
 .import summary::after { content:"+"; margin-left:auto; font-size:1.25rem }
 .import[open] summary::after { content:"−" }
 .import[open] summary { margin-bottom:.7rem }
@@ -275,6 +277,8 @@ summary::-webkit-details-marker { display:none }
     .setup { gap:.75rem }
     .setup p { margin:0 }
     .metrics { padding:1rem 0 }
+    .panel:not(.listing) > .tablewrap > table { min-width:25rem }
+    .panel:not(.listing) > .tablewrap :is(th,td) { padding:.7rem .5rem; overflow-wrap:break-word }
     .metrics a { display:block; padding:0 .4rem; text-align:center; font-size:.8rem }
     .metrics .icon:first-child { width:32px; height:32px; padding:6px; display:block; margin:0 auto .45rem; border-radius:9px }
     .metrics strong { font-size:1.5rem; margin-top:.2rem }
@@ -332,7 +336,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled,a[aria-disabled
     .test-controls { width:100%; gap:.5rem }
     .test-controls form { flex:1 1 42% }
     .test-controls button { width:100% }
-    .test-controls a { margin-right:.5rem }
+    .test-controls a { text-align:center }
 }
 
 
@@ -344,6 +348,8 @@ button:disabled,input:disabled,select:disabled,textarea:disabled,a[aria-disabled
 .run-line span,.run-person span,.run-schedule label { min-width:0 }
 .run-line small,.run-facts small,.run-person small { display:block; font-weight:400; color:var(--muted) }
 .run-person,.run-schedule summary { cursor:pointer; font-weight:600 }
+.run-schedule summary { min-height:44px; padding-block:.6rem }
+.run-schedule { padding-block:.85rem }
 .run-person:has(:checked) { background:var(--wash); border-color:var(--navy) }
 .run-person input { width:1.15rem; height:1.15rem; min-height:0; margin:0; flex:none; accent-color:var(--navy) }
 .run-search { flex-wrap:wrap; margin-bottom:1rem }
@@ -353,7 +359,9 @@ button:disabled,input:disabled,select:disabled,textarea:disabled,a[aria-disabled
 @media(max-width:36rem) {
     .run-line > span:first-child { width:100% }
     .run-schedule input { appearance:none }
-    .run-nav { gap:.65rem }
+    .run-nav { gap:.4rem .65rem }
+    .run-nav > span { order:1; width:100%; overflow-wrap:anywhere }
+    .run-search button { flex:auto }
 }
 
 @media (max-width:45rem) {

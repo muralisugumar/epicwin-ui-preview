@@ -60,6 +60,23 @@ input,select,textarea {
     background:white; color:var(--ink); border:1px solid #9dabbc; border-radius:8px;
     padding:.62rem .78rem; box-shadow:0 1px 2px #122b4106; accent-color:var(--navy);
 }
+
+select:not([multiple]):is(:not([size]),[size="1"]) {
+    -webkit-appearance:none;
+    appearance:none;
+    padding-right:2.65rem;
+    background-image:url('./chevron-down.svg');
+    background-repeat:no-repeat;
+    background-position:right .82rem center;
+    background-size:1.125rem;
+    text-overflow:ellipsis;
+}
+select:enabled { cursor:pointer }
+@media (forced-colors:active) {
+    select:not([multiple]):is(:not([size]),[size="1"]) {
+        appearance:auto; background-image:none; padding-right:.78rem;
+    }
+}
 input::placeholder,textarea::placeholder { color:#66758b; opacity:1 }
 input:focus,textarea:focus,select:focus { outline:2px solid var(--navy); outline-offset:1px }
 textarea { resize:vertical; min-height:7rem }
@@ -152,7 +169,7 @@ header > span { margin-right:auto; color:var(--muted) }
 .directory-grid label:has(textarea) { grid-column:1/-1 }
 .filters { grid-template-columns:minmax(0,2fr) minmax(10rem,1fr) auto; align-items:end; gap:1rem; margin:1rem 0 1.45rem }
 .filters label,.setup label { margin:0 }
-.filters button { min-height:46px }
+.filters :is(input,select,button) { min-height:46px }
 .query { position:relative; min-width:0 }
 .query input { padding-left:2.5rem }
 .query .icon { position:absolute; top:50%; left:.8rem; transform:translateY(-50%); color:var(--muted) }
@@ -164,7 +181,16 @@ td:first-child { font-weight:570 }
 tbody tr:hover { background:#f9fbfe }
 tr:last-child td { border:0 }
 .listing td:last-child:not(.empty),.listing th:last-child { text-align:right }
-.listing td a .icon { width:16px }
+.listing td:last-child:not(.empty) { white-space:nowrap }
+.listing td:last-child a {
+    vertical-align:middle; gap:.4rem; padding:.55rem .85rem; min-height:44px;
+    border:1px solid #b8cad9; border-radius:9px; color:var(--deep);
+    background:white; box-shadow:0 1px 2px #1537510a;
+}
+.listing td:last-child a.manage-run { margin-right:.25rem; background:var(--wash); border-color:#c8deef }
+.listing td:last-child a:hover { background:#dcecf8; border-color:#739dbb; text-decoration:none }
+.listing td:last-child a:active { background:#cfe4f5 }
+.listing td a .icon { width:16px; height:16px }
 .listing td { padding-block:.6rem }
 .listing .empty { padding:2.5rem 0; font-weight:400 }
 .listing .empty .icon { display:block; margin:0 auto 1rem }
@@ -309,7 +335,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled,a[aria-disabled
     .test-controls a { margin-right:.5rem }
 }
 
-.manage-run { margin-right:1rem }
+
 .run-nav { margin-bottom:1.25rem }
 .run-facts,.candidate-grid { display:grid; gap:.8rem; margin-top:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)) }
 .run-facts > div,.run-person { background:var(--canvas); border:1px solid var(--line); border-radius:10px; padding:.9rem; overflow-wrap:anywhere }
@@ -328,4 +354,13 @@ button:disabled,input:disabled,select:disabled,textarea:disabled,a[aria-disabled
     .run-line > span:first-child { width:100% }
     .run-schedule input { appearance:none }
     .run-nav { gap:.65rem }
+}
+
+@media (max-width:45rem) {
+    .listing td:last-child:not(.empty) { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:flex-end; padding:4px }
+    .listing td:last-child a.manage-run { margin-right:0 }
+}
+@media (max-width:24rem) {
+    .listing tr:has(.manage-run) td:last-child { grid-row:4; grid-column:1/-1; margin-top:.25rem }
+    .listing tr:has(.manage-run) td:last-child a { flex:1 1 auto }
 }

@@ -25,3 +25,14 @@ select:enabled { cursor:pointer }
         appearance:auto; background-image:none; padding-right:.78rem;
     }
 }
+header{padding:10px 18px;gap:10px 18px}
+header strong{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header span{margin:0;font-size:13px}
+select{min-height:44px;max-width:100%}
+#screen{width:258px}
+#width{width:140px}
+header a{display:grid;place-items:center;color:white;border:1px solid #89adca;text-decoration:none;min-height:44px;min-width:44px;border-radius:7px;font-size:21px}
+header a:hover,header a:focus-visible{background:#205777;outline:2px solid white}
+nav{display:flex;gap:6px}
+@media(max-width:1040px){header strong{width:100%}header{gap:6px 14px}nav{margin-left:auto}}
+@media(max-width:720px){header{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,28%);gap:4px 10px;padding:8px 12px 10px}header strong{grid-column:1/-1;justify-content:space-between;gap:4px}header span{font-size:11px}header nav{display:none}#screen,#width{width:100%;font-size:14px}}

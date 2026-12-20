@@ -2,9 +2,9 @@
 
 [Open the design preview](https://muralisugumar.github.io/epicwin-ui-preview/)
 
-Updated 19 December 2026. Use Screen to explore 71 sample views, including different stages of the same workflow. Use Width to review desktop, tablet and phone layouts. Navigation and expandable sections work. The examples use fictional records, frozen timers and read-only controls. They do not accept credentials, store answers, send messages, generate files or change records.
+Updated 20 December 2026. Use Screen to explore 71 sample views, including different stages of the same workflow. Use Width to review desktop, tablet and phone layouts. Navigation and expandable sections work. The examples use fictional records, frozen timers and read-only controls. They do not accept credentials, store answers, send messages, generate files or change records.
 
-Each item links to its own review screen. Earlier direct HTML links continue to work. The examples show administration, English and Malay Tests, manual scenario grading, training feedback and reporting. No live authentication setup keys, recovery codes or candidate invitations are included.
+Each item links to its own review screen. Earlier direct HTML links continue to work. The examples show administration, English and Malay Tests, private bilingual guided answers and manual scenario grading, training feedback and reporting. No live authentication setup keys, recovery codes or candidate invitations are included.
 
 ### Workspace
 
